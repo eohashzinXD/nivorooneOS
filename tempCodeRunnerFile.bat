@@ -1,0 +1,1 @@
+PowerShell -ExecutionPolicy Bypass -Command "Expand-Archive %dirDefault%\nivorooneOS.zip %dirHtdocs%" -Force

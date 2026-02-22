@@ -88,7 +88,7 @@ SET dirXampp=C:\xampp
 SET dirHtdocs=C:\xampp\htdocs
 SET dirMySQL=C:\xampp\mysql\bin
 SET dirPHP=C:\xampp\php
-SET dirnivorooneosConfig=C:\xampp\htdocs\nivorooneos\application\.env
+SET dirnivorooneosConfig=C:\xampp\htdocs\nivorooneOS\application\.env
 :: <=== Fim SET Diretorios ===>
 
 :: <=== Inicio Display ===>
@@ -161,10 +161,10 @@ ECHO - Verificando NivoroOne GitHUB
 IF EXIST "%dirDefault%\nivorooneOS.zip" GOTO etapa0
 IF %downnivorooneos%==master (
     ECHO - Baixando a versao MASTER
-    PowerShell -command "& { iwr https://github.com/RamonSilva20/nivorooneos/archive/refs/heads/master.zip -OutFile %dirDefault%\nivorooneOS.zip }"
+    PowerShell -command "& { iwr https://github.com/eohashzinXD/nivorooneOS/archive/refs/heads/master.zip -OutFile %dirDefault%\nivorooneOS.zip }"
 ) ELSE (
     ECHO - Baixando a versao RELEASE
-    FOR /F "eol= tokens=2 delims=, " %%A IN (' cURL -s https://api.github.com/repos/RamonSilva20/nivorooneos/releases/latest ^| findstr /I /C:"zipball_url" ') DO PowerShell -command "& { iwr %%A -OutFile %dirDefault%\nivorooneOS.zip }"
+    FOR /F "eol= tokens=2 delims=, " %%A IN (' cURL -s https://api.github.com/repos/eohashzinXD/nivorooneOS/releases/latest ^| findstr /I /C:"zipball_url" ') DO PowerShell -command "& { iwr %%A -OutFile %dirDefault%\nivorooneOS.zip }"
 )
 GOTO etapa0
 :: <=== Fim Download de Dependências ===>
@@ -206,17 +206,17 @@ GOTO etapa0
 ECHO # INSTALACAO SISTEMA nivoroone-OS...
 ECHO.
 ECHO Extracao dos arquivos nivoroone-OS
-IF EXIST %dirHtdocs%\nivorooneos\index.php GOTO etapa0
+IF EXIST %dirHtdocs%\nivorooneOS\index.php GOTO etapa0
 PowerShell -ExecutionPolicy Bypass -Command "Expand-Archive %dirDefault%\nivorooneOS.zip %dirHtdocs%" -Force
 ECHO.
 ECHO Correcao da Pasta nivoroone-OS
-IF EXIST %dirHtdocs%\nivorooneos-master (
-    RENAME %dirHtdocs%\nivorooneos-master nivorooneos
+IF EXIST %dirHtdocs%\nivorooneOS-master (
+    RENAME %dirHtdocs%\nivorooneOS-master nivorooneOS
 ) ELSE (
-    FOR /F "tokens=4" %%B IN ( ' dir "%dirHtdocs%\" ^| findstr /I /C:"RamonSilva20" ' ) DO IF NOT EXIST %dirHtdocs%\nivorooneos rename %dirHtdocs%\%%B nivorooneos
+    FOR /F "tokens=4" %%B IN ( ' dir "%dirHtdocs%\" ^| findstr /I /C:"eohashzinXD" ' ) DO IF NOT EXIST %dirHtdocs%\nivorooneOS rename %dirHtdocs%\%%B nivorooneOS
 )
-IF not EXIST %dirHtdocs%\nivorooneos\index.php ( DEL %dirDefault%\nivorooneOS.zip && ECHO Falha na extracao do nivoroone-OS, efetuando novo download. && SET step=2 && GOTO etapa0 )
-IF EXIST %dirHtdocs%\nivorooneos\.htaccess DEL %dirHtdocs%\nivorooneos\.htaccess
+IF not EXIST %dirHtdocs%\nivorooneOS\index.php ( DEL %dirDefault%\nivorooneOS.zip && ECHO Falha na extracao do nivoroone-OS, efetuando novo download. && SET step=2 && GOTO etapa0 )
+IF EXIST %dirHtdocs%\nivorooneOS\.htaccess DEL %dirHtdocs%\nivorooneOS\.htaccess
 GOTO etapa0
 :: <=== Fim Instalação nivoroone-OS ===>
 
@@ -230,28 +230,28 @@ CALL %dirDefault%\composer.exe /SILENT /ALLUSERS /DEV="%dirXampp%\composer" >NUL
 IF %ErrorLevel% GTR 0 ( DEL %dirDefault%\composer.exe && ECHO Falha na execucao do COMPOSER, efetuando novo download. && SET step=2 && GOTO etapa0 )
 :composerinstall
 ECHO Instalando Composer Install no nivoroone-OS
-IF not EXIST %dirHtdocs%\nivorooneos\application\vendor START /I /WAIT /D %dirHtdocs%\nivorooneos PowerShell %dirXampp%\composer\composer.bat install --ignore-platform-reqs --no-dev
+IF not EXIST %dirHtdocs%\nivorooneOS\application\vendor START /I /WAIT /D %dirHtdocs%\nivorooneOS PowerShell %dirXampp%\composer\composer.bat install --ignore-platform-reqs --no-dev
 GOTO etapa0
 :: <=== Fim Instalação Composer ===>
 
 :: <=== Inicio Configuração pelo Browser ===>
 :etapa8
-%dirMySQL%\mysql.exe -u "root" -e "create database `nivorooneos`;" >NUL 2>&1
+%dirMySQL%\mysql.exe -u "root" -e "create database `nivorooneOS`;" >NUL 2>&1
 ECHO # CONFIGURANDO nivorooneOS...
 ECHO Clique em "Proximo" e insira os dados abaixo:
 ECHO.
 ECHO Host: localhost
 ECHO Usuario: root
 ECHO Senha: "Em Branco"
-ECHO Banco de Dados: nivorooneos
+ECHO Banco de Dados: nivorooneOS
 ECHO.
 ECHO Nome: "Digite seu Nome Completo"
 ECHO Email: "Informe seu E-mail para Login"
 ECHO Senha: "Insira sua senha para acesso"
 ECHO.
-ECHO URL: http://localhost/nivorooneos/
+ECHO URL: http://localhost/nivorooneOS/
 TIMEOUT /T 5 >NUL
-start /B http://localhost/nivorooneos/install
+start /B http://localhost/nivorooneOS/install
 ECHO.
 ECHO Obs: Caso a instalacao nao tenha sido bem sucedida, encerre o script e execute novamente.
 CHOICE /C SN /M "A instalacao foi bem sucedida?"
